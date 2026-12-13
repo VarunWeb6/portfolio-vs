@@ -53,10 +53,6 @@ export default function Header() {
         <div className="md:fixed md:top-4 md:left-1/2 md:transform md:-translate-x-1/2 w-full md:w-auto">
           <div
             className="p-[1px] md:rounded-2xl bg-gradient-to-r from-[var(--accent)]/80 via-[var(--accent-glow)]/60 to-[var(--secondary)]/80 md:shadow-[0_8px_32px_rgba(0,0,0,0.6)]"
-            style={{
-              backgroundSize: "200% 200%",
-              animation: "gradient-shift 4s linear infinite",
-            }}
           >
             <nav className="bg-[#09090b]/85 backdrop-blur-2xl md:rounded-2xl px-4 md:px-5 py-2.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)]">
               {/* Mobile Menu Button */}

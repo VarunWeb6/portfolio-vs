@@ -1,6 +1,6 @@
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import React, { useState, useRef } from "react";
-import { Github, ExternalLink, Filter } from "lucide-react";
+import { motion } from "framer-motion";
+import React, { useState } from "react";
+import { Github, ExternalLink } from "lucide-react";
 import SaasAI from "../assets/images/saasAI.png";
 import project3D_logo from "../assets/images/3D_logo.png";
 import Blog from "../assets/images/blog.png";
@@ -23,86 +23,8 @@ const MacOsButtons = () => (
   </div>
 );
 
-const TiltCard = ({ children, className, ...motionProps }) => {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const mouseX = useSpring(x, { stiffness: 150, damping: 20 });
-  const mouseY = useSpring(y, { stiffness: 150, damping: 20 });
-
-  const rotateX = useTransform(mouseY, [-0.5, 0.5], ["8deg", "-8deg"]);
-  const rotateY = useTransform(mouseX, [-0.5, 0.5], ["-8deg", "8deg"]);
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseXPos = e.clientX - rect.left;
-    const mouseYPos = e.clientY - rect.top;
-    const xPct = mouseXPos / width - 0.5;
-    const yPct = mouseYPos / height - 0.5;
-    x.set(xPct);
-    y.set(yPct);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
-    <motion.div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        rotateX,
-        rotateY,
-        transformStyle: "preserve-3d",
-      }}
-      className={className}
-      {...motionProps}
-    >
-      {children}
-    </motion.div>
-  );
-};
-
-// ── Spotlight Cursor Component ──────────────────────────────
-const SpotlightGrid = ({ children, className }) => {
-  const containerRef = useRef(null);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHovering, setIsHovering] = useState(false);
-
-  const handleMouseMove = (e) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    setMousePosition({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
-
-  return (
-    <div
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
-      className={`relative ${className}`}
-    >
-      {/* Spotlight gradient */}
-      {isHovering && (
-        <div
-          className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
-          style={{
-            background: `radial-gradient(400px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(99, 102, 241, 0.06), transparent 60%)`,
-          }}
-        />
-      )}
-      {children}
-    </div>
-  );
-};
+// TiltCard replaced with a plain motion.div (no 3D mouse tracking)
+// SpotlightGrid replaced with a plain div (no mouse position state)
 
 const ProjectShowcase = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -299,19 +221,19 @@ const ProjectShowcase = () => {
         </div>
 
         {/* Bento Grid layout */}
-        <SpotlightGrid className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[300px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[300px]">
           {currentProjects.map((project, index) => {
             const isLarge = index === 0;
             const isWide = index === 3 || index === 4;
             
             return (
-              <TiltCard
+          <motion.div
                 key={`${activeFilter}-${project.title}`}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, delay: (index % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className={`group relative rounded-2xl overflow-hidden glass-card shadow-xl gradient-border-card transition-all duration-500
+                transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: "easeInOut" }}
+                className={`group relative rounded-2xl overflow-hidden glass-card shadow-xl gradient-border-card transition-all duration-300
                   ${isLarge ? 'md:col-span-2 md:row-span-2' : ''}
                   ${!isLarge && isWide ? 'md:col-span-2 lg:col-span-2 row-span-1' : ''}
                   ${!isLarge && !isWide ? 'col-span-1 md:col-span-1 row-span-1' : ''}
@@ -320,7 +242,7 @@ const ProjectShowcase = () => {
                 <MacOsButtons />
                 
                 {/* Image Background */}
-                <div className="absolute inset-0 w-full h-full overflow-hidden opacity-50 group-hover:opacity-30 transition-opacity duration-500" style={{ transform: 'translateZ(-50px)' }}>
+                <div className="absolute inset-0 w-full h-full overflow-hidden opacity-50 group-hover:opacity-30 transition-opacity duration-300">
                   <img
                     src={project.image}
                     alt={project.title}
@@ -330,7 +252,7 @@ const ProjectShowcase = () => {
                 </div>
 
                 {/* Content Overlay */}
-                <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-end relative z-10" style={{ transform: 'translateZ(50px)' }}>
+                <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-end relative z-10">
                   <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-2 group-hover:text-[var(--accent)] transition-colors duration-300">
                     {project.title}
                   </h3>
@@ -382,10 +304,10 @@ const ProjectShowcase = () => {
                     )}
                   </div>
                 </div>
-              </TiltCard>
+              </motion.div>
             );
           })}
-        </SpotlightGrid>
+        </div>
 
         {/* Pagination Controls */}
         {pageNumbers.length > 1 && (

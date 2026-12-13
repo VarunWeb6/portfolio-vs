@@ -102,7 +102,7 @@ export default function Contact() {
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.5, ease: "easeInOut" }}
         className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-5 gap-8 glass-card rounded-2xl p-8 md:p-12 shadow-2xl relative z-10"
       >
         {/* Contact Info Side */}

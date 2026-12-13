@@ -104,9 +104,9 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.5,
-                    delay: index * 0.1,
-                    ease: [0.16, 1, 0.3, 1],
+                    duration: 0.4,
+                    delay: index * 0.08,
+                    ease: "easeInOut",
                   }}
                   className="glass-card rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 group"
                 >
@@ -150,9 +150,9 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.5,
-                    delay: index * 0.15,
-                    ease: [0.16, 1, 0.3, 1],
+                    duration: 0.4,
+                    delay: index * 0.1,
+                    ease: "easeInOut",
                   }}
                   className="group overflow-hidden glass-card transition-all duration-500 hover:-translate-y-2 hover:border-[var(--accent)]/40 hover:shadow-[0_20px_60px_-20px_var(--accent-muted)] card-shine"
                 >
@@ -204,7 +204,7 @@ export default function Home() {
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.5, ease: "easeInOut" }}
             >
               <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
                 Experience
@@ -229,7 +229,7 @@ export default function Home() {
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.5, ease: "easeInOut" }}
               className="glass-card rounded-2xl p-7"
             >
               <div className="mb-6 flex items-center gap-3">
@@ -278,7 +278,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
             className="mx-auto max-w-7xl overflow-hidden rounded-2xl glass-panel gradient-border-card"
           >
             <div className="p-8 md:p-12">
