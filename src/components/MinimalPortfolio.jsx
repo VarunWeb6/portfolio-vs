@@ -3,6 +3,7 @@ import { Github, Linkedin, Mail, ArrowUpRight, FileText } from "lucide-react";
 import resume from "../assets/Varun_resume.pdf";
 import SaasAI from "../assets/images/min/saasAI.jpg";
 import NewsAI from "../assets/images/min/news-ai.jpg";
+import Wakeful from "../assets/images/min/wakeful.jpg";
 
 /* ─────────────────────────── Content ─────────────────────────── */
 
@@ -80,9 +81,18 @@ const FEATURED = [
     image: NewsAI,
   },
   {
+    title: "Wakeful",
+    description:
+      "Keep-alive monitor for free-tier backends that sleep after 15 idle minutes. An async scheduler pings every service on time and flags cold starts, with 24h uptime, response-time charts, and self-serve 7-day trial API keys (one per email).",
+    tags: ["FastAPI", "React", "TypeScript", "PostgreSQL", "Docker", "Render"],
+    href: "https://wakeful.varundev.space/",
+    github: "https://github.com/VarunWeb6/uptime_monitor",
+    image: Wakeful,
+  },
+  {
     title: "Imaginfy",
     description:
-      "Stable Diffusion text-to-image product with credit-based Stripe billing, Redis caching and queued concurrent generation.",
+      "Text-to-image SaaS powered by Stable Diffusion models from Hugging Face. Users buy credits through Stripe billing and spend them per generation, while Redis caching and a job queue keep many concurrent image requests fast and stable.",
     tags: ["React", "Node.js", "MongoDB", "Redis", "Hugging Face", "Stripe"],
     href: "https://image-generation.varundev.space/",
     github: "https://github.com/VarunWeb6/saas-ai-platform",
