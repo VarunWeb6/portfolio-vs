@@ -84,7 +84,7 @@ const FEATURED = [
     description:
       "Stable Diffusion text-to-image product with credit-based Stripe billing, Redis caching and queued concurrent generation.",
     tags: ["React", "Node.js", "MongoDB", "Redis", "Hugging Face", "Stripe"],
-    href: "https://saas-ai-client.vercel.app/",
+    href: "https://image-generation.varundev.space/",
     github: "https://github.com/VarunWeb6/saas-ai-platform",
     image: SaasAI,
   },
