@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Github, Linkedin, Mail, ArrowUpRight, FileText } from "lucide-react";
 import resume from "../assets/Varun_resume.pdf";
 import SaasAI from "../assets/images/min/saasAI.jpg";
+import NewsAI from "../assets/images/min/news-ai.jpg";
 
 /* ─────────────────────────── Content ─────────────────────────── */
 
@@ -68,6 +69,15 @@ const FEATURED = [
     description:
       "Ingestion for PDF, DOCX and images with semantic chunking and metadata-aware retrieval. DSPy prompt optimisation improved answer relevance ~35% over hand-written prompts.",
     tags: ["LangChain", "DSPy", "ChromaDB", "FastAPI"],
+  },
+  {
+    title: "News.ai",
+    description:
+      "Daily AI and tech briefing that aggregates 19 sources (AI launches, research, hiring and layoffs) into one deduplicated feed, refreshed hourly on a schedule. Instagram-style stories, a company radar that tracks hiring vs. layoff headlines, search and saved items.",
+    tags: ["Node.js", "RSS / Atom", "Motion", "Tippy.js", "Cron scheduling"],
+    href: "https://news-ai.varundev.space/",
+    github: "https://github.com/VarunWeb6/ai_trends",
+    image: NewsAI,
   },
   {
     title: "Imaginfy",
