@@ -14,6 +14,7 @@ import JobTracker from "../assets/images/job-tracker.png";
 import KBHUB from "../assets/images/kb-hub.png";
 import EcomImg from "../assets/images/ecom.png";
 import MultiPDFChat from "../assets/images/multipdf_chat.png";
+import Wakeful from "../assets/images/wakeful.png";
 
 const MacOsButtons = () => (
   <div className="flex gap-2 mb-4 absolute top-4 left-4 z-20">
@@ -32,6 +33,16 @@ const ProjectShowcase = () => {
   const projectsPerPage = 6;
 
   const projects = [
+    {
+      title: "Wakeful: Uptime & Keep-Alive Monitor",
+      description: "A monitoring dashboard that pings free-tier backends (Render, Fly.io) on a schedule so they never fall asleep, with uptime stats, response-time charts and cold-start detection.",
+      problem: "Free-tier backends sleep after 15 idle minutes, so the next visitor waits 30–60 s and the demo looks broken.",
+      impact: "Async FastAPI scheduler keeps services warm and flags cold starts, with self-serve 7-day trial API keys (one per email).",
+      tags: ["FastAPI", "React", "PostgreSQL", "Docker"],
+      category: "Full-Stack",
+      links: { github: "https://github.com/VarunWeb6/uptime_monitor", demo: "https://wakeful.varundev.space/" },
+      image: Wakeful
+    },
     {
       title: "Multi PDF Chat Application",
       description: "A multi-PDF chat application that lets you upload multiple documents and ask questions in natural language.",
