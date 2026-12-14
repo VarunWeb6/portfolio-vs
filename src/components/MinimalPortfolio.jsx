@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Github, Linkedin, Mail, ArrowUpRight, FileText } from "lucide-react";
-import resume from "../assets/Varun_resume.pdf";
+import { Github, Linkedin, Mail, ArrowUpRight } from "lucide-react";
 import SaasAI from "../assets/images/min/saasAI.jpg";
 import NewsAI from "../assets/images/min/news-ai.jpg";
 import Wakeful from "../assets/images/min/wakeful.jpg";
@@ -38,7 +37,6 @@ const EXPERIENCE = [
       "Led an AutoML platform (forecasting, classification, anomaly detection) with Optuna tuning, SHAP explainability and gated MLOps.",
       "Shipped 15+ FastAPI microservices on Cloud Run and Kubernetes at 99.99% uptime; Terraform across AWS, GCP, Azure and DigitalOcean cut deploy time ~60%.",
       "Reduced P95 latency ~40% with a three-tier cache (85% hit ratio) and cut MTTR ~50% with Prometheus, Grafana, OpenTelemetry and Langfuse.",
-      "Built real-time conversational AI (HeyGen avatars, ElevenLabs agents) and a meeting agent that joins Meet, Teams and Zoom to produce searchable summaries.",
     ],
     tags: ["Python", "FastAPI", "LangGraph", "MCP", "Weaviate", "Kubernetes", "Terraform"],
   },
@@ -265,6 +263,7 @@ export default function MinimalPortfolio() {
                   <Icon className="h-6 w-6" />
                 </a>
               ))}
+              {/* Resume link:
               <a
                 href={resume}
                 {...ext(resume)}
@@ -272,6 +271,7 @@ export default function MinimalPortfolio() {
               >
                 <FileText className="h-4 w-4" /> Resume
               </a>
+              */}
             </div>
           </header>
 
@@ -281,18 +281,21 @@ export default function MinimalPortfolio() {
               <SectionHeading>About</SectionHeading>
               <div className="space-y-4 leading-relaxed">
                 <p>
-                  I&apos;m an AI engineering technical lead based in New Delhi. At{" "}
-                  <span className="text-zinc-100">NerveSparks</span> I lead a 20-member team and own hiring, technical
-                  direction and delivery across enterprise AI engagements.
+                  I am an AI Engineer and Technical Lead based in New Delhi, India. At{" "}
+                  <span className="text-zinc-100">Nervesparks</span>, I lead a 20-member engineering team, overseeing
+                  hiring, technical strategy, and end-to-end delivery across enterprise AI engagements.
                 </p>
                 <p>
-                  I design and operate <span className="text-zinc-100">multi-tenant Generative AI systems</span>: a RAG
-                  platform serving 140 tenants and ~1,000 document uploads a day, LLM infrastructure handling 40M tokens a
-                  month, and agentic workflows built on LangGraph and MCP.
+                  I architect and operate <span className="text-zinc-100">multi-tenant Generative AI systems</span>,
+                  including a RAG platform serving <span className="text-zinc-100">140 tenants</span> and processing
+                  approximately <span className="text-zinc-100">1,000 document uploads daily</span>, LLM infrastructure
+                  handling <span className="text-zinc-100">40 million tokens per month</span>, and agentic workflows built
+                  using <span className="text-zinc-100">LangGraph and MCP</span>.
                 </p>
                 <p>
-                  My work spans the whole production AI lifecycle, from retrieval and model evaluation to MLOps, cloud
-                  infrastructure, observability and real-time conversational AI.
+                  My expertise spans the entire production AI lifecycle, from retrieval architecture and model evaluation
+                  to MLOps, cloud infrastructure, observability, and real-time conversational AI. I focus on building
+                  scalable, reliable, and production-ready AI systems that solve complex enterprise challenges.
                 </p>
               </div>
             </section>
@@ -326,6 +329,7 @@ export default function MinimalPortfolio() {
                   </Row>
                 ))}
               </ol>
+              {/* Resume link:
               <a
                 href={resume}
                 {...ext(resume)}
@@ -334,6 +338,7 @@ export default function MinimalPortfolio() {
                 <span className="border-b border-transparent pb-px transition group-hover:border-[#4ECCA3]">View full résumé</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
+              */}
             </section>
 
             <section id="projects" className={SECTION_CLASS} aria-label="Selected projects">
