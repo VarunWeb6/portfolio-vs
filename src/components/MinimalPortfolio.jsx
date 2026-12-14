@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Github, Linkedin, Mail, ArrowUpRight } from "lucide-react";
+import { Github, Linkedin, Mail, Coffee, ArrowUpRight } from "lucide-react";
 import SaasAI from "../assets/images/min/saasAI.jpg";
 import NewsAI from "../assets/images/min/news-ai.jpg";
 import Wakeful from "../assets/images/min/wakeful.jpg";
@@ -12,6 +12,7 @@ const SOCIALS = [
   { label: "GitHub", href: "https://github.com/VarunWeb6", icon: Github },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/varun-sharma-155a17225", icon: Linkedin },
   { label: "Email", href: `mailto:${EMAIL}`, icon: Mail },
+  { label: "Buy me a coffee", href: "https://buymeacoffee.com/varunsharma21", icon: Coffee },
 ];
 
 const SECTIONS = ["about", "experience", "projects", "skills"];
