@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { Route, Routes, Navigate, useParams } from "react-router-dom";
 
 import MinimalPortfolio from "./components/MinimalPortfolio";
+import BlogPage from "./components/BlogPage";
+import BlogPostPage from "./components/BlogPostPage";
 import "./assets/css/index.css";
 
 // Old multi-page URLs (/projects, /experience, …) now jump to the matching section
@@ -25,6 +27,8 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<><MinimalPortfolio /><ScrollToHash /></>} />
+      <Route path="/blog" element={<BlogPage />} />
+      <Route path="/blog/:slug" element={<BlogPostPage />} />
       <Route path="/:section" element={<LegacyRedirect />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

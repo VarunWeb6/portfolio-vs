@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Github, Linkedin, Mail, Coffee, MapPin, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import SaasAI from "../assets/images/min/saasAI.jpg";
 import NewsAI from "../assets/images/min/news-ai.jpg";
 import Wakeful from "../assets/images/min/wakeful.jpg";
@@ -254,11 +255,26 @@ export default function MinimalPortfolio() {
                       </li>
                     );
                   })}
+                  {/* <li>
+                    <Link to="/blog" className="group flex items-center py-3">
+                      <span className="mr-4 h-px w-8 bg-zinc-600 transition-all group-hover:w-16 group-hover:bg-zinc-100" />
+                      <span className="text-xs font-bold uppercase tracking-widest text-zinc-500 group-hover:text-zinc-100">
+                        Writing
+                      </span>
+                    </Link>
+                  </li> */}
                 </ul>
               </nav>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-5">
+              <Link
+                to="/blog"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4ECCA3] transition hover:text-zinc-100"
+              >
+                Writing
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
               {SOCIALS.map(({ label, href, icon: Icon }) => (
                 <a
                   key={label}
