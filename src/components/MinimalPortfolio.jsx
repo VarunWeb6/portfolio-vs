@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Github, Linkedin, Mail, Coffee, ArrowUpRight } from "lucide-react";
+import { Github, Linkedin, Mail, Coffee, MapPin, ArrowUpRight } from "lucide-react";
 import SaasAI from "../assets/images/min/saasAI.jpg";
 import NewsAI from "../assets/images/min/news-ai.jpg";
 import Wakeful from "../assets/images/min/wakeful.jpg";
@@ -27,7 +27,7 @@ const EXPERIENCE = [
   {
     period: "Nov 2024 — Present",
     title: "Technical Lead, AI Engineering",
-    company: "NerveSparks",
+    company: "Nervesparks",
     note: "Promoted from Software Engineer",
     summary:
       "Lead a 20-member engineering team, owning hiring, performance, technical direction and delivery across multiple concurrent enterprise AI engagements.",
@@ -59,7 +59,7 @@ const FEATURED = [
     tags: ["FastAPI", "LangGraph", "MCP", "Weaviate", "PostgreSQL", "Cloud Run"],
   },
   {
-    title: "AutoML & ML Pipeline Service",
+    title: "Adaptive ML Pipeline",
     description:
       "Config-driven pipeline for profiling, feature engineering, model selection and deployment of tabular ML, with SHAP explanations surfacing per-prediction drivers for stakeholder review.",
     tags: ["scikit-learn", "XGBoost", "Optuna", "SHAP"],
@@ -217,16 +217,16 @@ export default function MinimalPortfolio() {
               <h2 className="mt-3 text-lg font-medium tracking-tight text-zinc-200 sm:text-xl">
                 AI Engineering Technical Lead
               </h2>
-              <p className="mt-4 max-w-xs leading-normal">
-                I build and run enterprise Generative AI, RAG and LLM platforms, and lead the team that ships them.
+              <p className="mt-4 max-w-md leading-relaxed">
+                I turn ambitious AI ideas into reliable production systems, and help engineering teams ship them at scale.
               </p>
 
-              <dl className="mt-8 flex gap-8">
+              <dl className="mt-8 grid grid-cols-3 gap-2 rounded-xl border border-zinc-800/70 bg-zinc-900/40 p-3 sm:max-w-md">
                 {STATS.map(([value, label]) => (
-                  <div key={label}>
+                  <div key={label} className="border-r border-zinc-800/70 px-2 last:border-r-0 sm:px-3">
                     <dt className="sr-only">{label}</dt>
-                    <dd className="text-xl font-semibold text-zinc-100">{value}</dd>
-                    <dd className="text-xs text-zinc-500">{label}</dd>
+                    <dd className="text-lg font-semibold tracking-tight text-zinc-100 sm:text-xl">{value}</dd>
+                    <dd className="mt-1 text-[11px] leading-tight text-zinc-500">{label}</dd>
                   </div>
                 ))}
               </dl>
@@ -260,7 +260,14 @@ export default function MinimalPortfolio() {
 
             <div className="mt-8 flex flex-wrap items-center gap-5">
               {SOCIALS.map(({ label, href, icon: Icon }) => (
-                <a key={label} href={href} {...ext(href)} aria-label={label} className="text-zinc-400 transition hover:text-zinc-100">
+                <a
+                  key={label}
+                  href={href}
+                  {...ext(href)}
+                  aria-label={label}
+                  title={label}
+                  className="rounded-md text-zinc-400 transition hover:-translate-y-0.5 hover:text-[#4ECCA3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4ECCA3]"
+                >
                   <Icon className="h-6 w-6" />
                 </a>
               ))}
@@ -282,9 +289,9 @@ export default function MinimalPortfolio() {
               <SectionHeading>About</SectionHeading>
               <div className="space-y-4 leading-relaxed">
                 <p>
-                  I am an AI Engineer and Technical Lead based in New Delhi, India. At{" "}
-                  <span className="text-zinc-100">Nervesparks</span>, I lead a 20-member engineering team, overseeing
-                  hiring, technical strategy, and end-to-end delivery across enterprise AI engagements.
+                  <span className="text-zinc-100">I lead the people, architecture, and delivery behind production AI.</span>{" "}
+                  At <span className="text-zinc-100">Nervesparks</span>, I guide a 20-member engineering team across
+                  enterprise AI engagements, from technical strategy and hiring to launch and operations.
                 </p>
                 <p>
                   I architect and operate <span className="text-zinc-100">multi-tenant Generative AI systems</span>,
@@ -417,10 +424,20 @@ export default function MinimalPortfolio() {
             </section>
 
             <footer className="pb-16 text-sm text-zinc-500 sm:pb-0">
-              <p>
-                Open to conversations about AI platforms and engineering leadership. Reach me at{" "}
-                <a href={`mailto:${EMAIL}`} className="font-medium text-zinc-300 hover:text-[#4ECCA3]">{EMAIL}</a>.
-              </p>
+              <div className="rounded-xl border border-zinc-800/70 bg-zinc-900/40 p-5 sm:p-6">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#4ECCA3]">Let&apos;s work together</p>
+                <p className="mt-2 max-w-md text-base leading-relaxed text-zinc-300">
+                  Have an AI platform, engineering team, or difficult infrastructure problem? I&apos;d be happy to compare notes.
+                </p>
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#4ECCA3]/40 bg-[#4ECCA3]/10 px-4 py-2 font-medium text-[#4ECCA3] transition hover:bg-[#4ECCA3] hover:text-zinc-950"
+                >
+                  <Mail className="h-4 w-4" />
+                  Start a conversation
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
             </footer>
           </main>
         </div>
