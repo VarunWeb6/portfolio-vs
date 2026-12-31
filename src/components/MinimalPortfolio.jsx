@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Github, Linkedin, Mail, Coffee, MapPin, ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import resume from "../assets/Varun_resume.pdf";
 import SaasAI from "../assets/images/min/saasAI.jpg";
 import NewsAI from "../assets/images/min/news-ai.jpg";
 import Wakeful from "../assets/images/min/wakeful.jpg";
@@ -19,26 +19,25 @@ const SOCIALS = [
 const SECTIONS = ["about", "experience", "projects", "skills"];
 
 const STATS = [
-  ["140", "RAG tenants"],
-  ["40M", "LLM tokens / month"],
-  ["99.99%", "service uptime"],
+  ["Enterprise AI", "platforms"],
+  ["RAG", "at scale"],
+  ["15+", "microservices"],,
 ];
 
 const EXPERIENCE = [
   {
     period: "Nov 2024 — Present",
     title: "Technical Lead, AI Engineering",
-    company: "Nervesparks",
+    company: "NerveSparks",
     note: "Promoted from Software Engineer",
     summary:
-      "Lead a 20-member engineering team, owning hiring, performance, technical direction and delivery across multiple concurrent enterprise AI engagements.",
+      "Lead AI engineering delivery, owning technical direction and execution across enterprise AI engagements.",
     highlights: [
-      "Architected a multi-tenant RAG platform for 140 tenants and their subsidiaries, processing ~1,000 document uploads a day.",
-      "Run LLM infrastructure handling ~40M tokens a month across providers, with provider-agnostic routing and cost tracking.",
+      "Architected multi-tenant RAG platforms and LLM infrastructure with provider routing, cost tracking and observability.",
       "Designed agentic workflows with LangGraph and custom MCP servers, plus RAG evaluation for faithfulness and relevance.",
-      "Led an AutoML platform (forecasting, classification, anomaly detection) with Optuna tuning, SHAP explainability and gated MLOps.",
-      "Shipped 15+ FastAPI microservices on Cloud Run and Kubernetes at 99.99% uptime; Terraform across AWS, GCP, Azure and DigitalOcean cut deploy time ~60%.",
-      "Reduced P95 latency ~40% with a three-tier cache (85% hit ratio) and cut MTTR ~50% with Prometheus, Grafana, OpenTelemetry and Langfuse.",
+      "Led AutoML workflows for forecasting, classification and anomaly detection, with Optuna tuning, SHAP explainability and MLOps.",
+      "Delivered FastAPI microservices on Cloud Run and Kubernetes, with infrastructure managed through Terraform across AWS and GCP.",
+      "Improved system performance and incident response using caching, Prometheus, Grafana, OpenTelemetry and Langfuse.",
     ],
     tags: ["Python", "FastAPI", "LangGraph", "MCP", "Weaviate", "Kubernetes", "Terraform"],
   },
@@ -47,7 +46,7 @@ const EXPERIENCE = [
     title: "Web Developer Intern",
     company: "Manav Rachna University",
     summary:
-      "Built the Student Welfare Department portal, centralising information for 5,000+ students and faculty, with real-time student–faculty feedback modules and data visualisation for an HRV biomedical research project.",
+      "Built the Student Welfare Department portal, centralising information for students and faculty, with real-time feedback modules and data visualisation for biomedical research.",
     tags: ["SvelteKit", "JavaScript"],
   },
 ];
@@ -56,8 +55,9 @@ const FEATURED = [
   {
     title: "Enterprise AI Platform",
     description:
-      "Unified layer over multiple LLM providers with per-tenant API keys, routing and cost tracking. Long-term agent memory via vector retrieval, with evaluation pipelines for retrieval quality and hallucination detection (92% accuracy on internal test sets).",
+      "Unified layer over multiple LLM providers with per-tenant API keys, routing and cost tracking. Long-term agent memory via vector retrieval, with evaluation pipelines for retrieval quality and hallucination detection.",
     tags: ["FastAPI", "LangGraph", "MCP", "Weaviate", "PostgreSQL", "Cloud Run"],
+    caseStudy: `mailto:${EMAIL}?subject=Enterprise%20AI%20Platform%20case%20study`,
   },
   {
     title: "Adaptive ML Pipeline",
@@ -68,26 +68,8 @@ const FEATURED = [
   {
     title: "AI Document Processing System",
     description:
-      "Ingestion for PDF, DOCX and images with semantic chunking and metadata-aware retrieval. DSPy prompt optimisation improved answer relevance ~35% over hand-written prompts.",
+      "Ingestion for PDF, DOCX and images with semantic chunking and metadata-aware retrieval. DSPy prompt optimisation improves answer relevance.",
     tags: ["LangChain", "DSPy", "ChromaDB", "FastAPI"],
-  },
-  {
-    title: "News.ai",
-    description:
-      "Daily AI and tech briefing that aggregates 19 sources (AI launches, research, hiring and layoffs) into one deduplicated feed, refreshed hourly on a schedule. Instagram-style stories, a company radar that tracks hiring vs. layoff headlines, search and saved items.",
-    tags: ["Node.js", "RSS / Atom", "Motion", "Tippy.js", "Cron scheduling"],
-    href: "https://news-ai.varundev.space/",
-    github: "https://github.com/VarunWeb6/ai_trends",
-    image: NewsAI,
-  },
-  {
-    title: "Wakeful",
-    description:
-      "Keep-alive monitor for free-tier backends that sleep after 15 idle minutes. An async scheduler pings every service on time and flags cold starts, with 24h uptime, response-time charts, and self-serve 7-day trial API keys (one per email).",
-    tags: ["FastAPI", "React", "TypeScript", "PostgreSQL", "Docker", "Render"],
-    href: "https://wakeful.varundev.space/",
-    github: "https://github.com/VarunWeb6/uptime_monitor",
-    image: Wakeful,
   },
   {
     title: "Imaginfy",
@@ -95,8 +77,23 @@ const FEATURED = [
       "Text-to-image SaaS powered by Stable Diffusion models from Hugging Face. Users buy credits through Stripe billing and spend them per generation, while Redis caching and a job queue keep many concurrent image requests fast and stable.",
     tags: ["React", "Node.js", "MongoDB", "Redis", "Hugging Face", "Stripe"],
     href: "https://image-generation.varundev.space/",
-    github: "https://github.com/VarunWeb6/saas-ai-platform",
     image: SaasAI,
+  },
+  {
+    title: "News.ai",
+    description:
+      "Daily AI and tech briefing bringing research, launches and industry updates into a searchable feed, with stories and saved items.",
+    tags: ["Node.js", "RSS / Atom", "Motion", "Tippy.js", "Cron scheduling"],
+    href: "https://news-ai.varundev.space/",
+    image: NewsAI,
+  },
+  {
+    title: "Wakeful",
+    description:
+      "Keep-alive monitor for free-tier backends, with scheduled pings, cold-start detection, uptime and response-time charts, and self-serve trial API keys.",
+    tags: ["FastAPI", "React", "TypeScript", "PostgreSQL", "Docker", "Render"],
+    href: "https://wakeful.varundev.space/",
+    image: Wakeful,
   },
 ];
 
@@ -110,15 +107,11 @@ const OPEN_SOURCE = [
 ];
 
 const SKILLS = [
-  ["Languages", "Python, TypeScript, JavaScript, SQL, Bash"],
-  ["AI / LLM", "LangChain, LangGraph, DSPy, LiteLLM, MCP, multi-agent orchestration, hybrid RAG, LLM evaluation, Langfuse"],
-  ["Models", "GPT, Claude, Gemini, Llama, Qwen, Mistral; open-weight serving via vLLM and Ollama"],
-  ["ML", "scikit-learn, XGBoost, Optuna, SHAP, AutoML, forecasting, anomaly detection"],
-  ["Backend", "FastAPI, Node.js, Express, Django, GraphQL, WebSockets, Celery, RabbitMQ"],
-  ["Frontend", "React, Next.js, SvelteKit, Tailwind CSS, Material UI"],
-  ["Data", "PostgreSQL, MongoDB, Redis, Firestore, Weaviate, Qdrant, ChromaDB, FAISS"],
-  ["Cloud", "GCP, AWS, Azure, DigitalOcean, Docker, Kubernetes, Terraform, GitHub Actions, Jenkins"],
-  ["Observability", "Prometheus, Grafana, OpenTelemetry, Langfuse, ELK"],
+  ["AI / LLM", "LangGraph, MCP, RAG, LLM evaluation, Langfuse, DSPy"],
+  ["Backend", "Python, FastAPI, TypeScript, PostgreSQL, Redis"],
+  ["ML", "AutoML, XGBoost, SHAP, scikit-learn"],
+  ["Cloud", "GCP, AWS, Kubernetes, Terraform, Docker, GitHub Actions"],
+  ["Frontend", "React, Next.js, Tailwind CSS"],
 ];
 
 const EDUCATION = [
@@ -216,10 +209,10 @@ export default function MinimalPortfolio() {
             <div>
               <h1 className="text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl">Varun Sharma</h1>
               <h2 className="mt-3 text-lg font-medium tracking-tight text-zinc-200 sm:text-xl">
-                AI Engineering Technical Lead
+                AI Engineer &amp; Technical Lead · New Delhi, India
               </h2>
               <p className="mt-4 max-w-md leading-relaxed">
-                I turn ambitious AI ideas into reliable production systems, and help engineering teams ship them at scale.
+                I build production AI systems that enterprises actually ship. Leading AI engineering delivery at NerveSparks. Multi-tenant RAG platforms, LLM infrastructure and agentic workflows with LangGraph &amp; MCP, built for reliability, observability and scale.
               </p>
 
               <dl className="mt-8 grid grid-cols-3 gap-2 rounded-xl border border-zinc-800/70 bg-zinc-900/40 p-3 sm:max-w-md">
@@ -268,13 +261,14 @@ export default function MinimalPortfolio() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-5">
-              <Link
-                to="/blog"
+              <a
+                href={resume}
+                download
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4ECCA3] transition hover:text-zinc-100"
               >
-                Writing
+                Download CV
                 <ArrowUpRight className="h-4 w-4" />
-              </Link>
+              </a>
               {SOCIALS.map(({ label, href, icon: Icon }) => (
                 <a
                   key={label}
@@ -287,15 +281,6 @@ export default function MinimalPortfolio() {
                   <Icon className="h-6 w-6" />
                 </a>
               ))}
-              {/* Resume link:
-              <a
-                href={resume}
-                {...ext(resume)}
-                className="inline-flex items-center gap-2 rounded-full border border-[#4ECCA3]/40 px-4 py-1.5 text-sm font-medium text-[#4ECCA3] transition hover:bg-[#4ECCA3]/10"
-              >
-                <FileText className="h-4 w-4" /> Resume
-              </a>
-              */}
             </div>
           </header>
 
@@ -306,20 +291,17 @@ export default function MinimalPortfolio() {
               <div className="space-y-4 leading-relaxed">
                 <p>
                   <span className="text-zinc-100">I lead the people, architecture, and delivery behind production AI.</span>{" "}
-                  At <span className="text-zinc-100">Nervesparks</span>, I guide a 20-member engineering team across
-                  enterprise AI engagements, from technical strategy and hiring to launch and operations.
+                  At <span className="text-zinc-100">NerveSparks</span>, I lead AI engineering delivery across
+                  enterprise engagements, from architecture and technical direction through launch and operations.
                 </p>
                 <p>
-                  I architect and operate <span className="text-zinc-100">multi-tenant Generative AI systems</span>,
-                  including a RAG platform serving <span className="text-zinc-100">140 tenants</span> and processing
-                  approximately <span className="text-zinc-100">1,000 document uploads daily</span>, LLM infrastructure
-                  handling <span className="text-zinc-100">40 million tokens per month</span>, and agentic workflows built
-                  using <span className="text-zinc-100">LangGraph and MCP</span>.
+                  I build <span className="text-zinc-100">multi-tenant RAG platforms</span>, LLM infrastructure with
+                  routing, cost tracking and observability, and agentic workflows with
+                  <span className="text-zinc-100"> LangGraph and MCP</span> designed for reliability and scale.
                 </p>
                 <p>
-                  My expertise spans the entire production AI lifecycle, from retrieval architecture and model evaluation
-                  to MLOps, cloud infrastructure, observability, and real-time conversational AI. I focus on building
-                  scalable, reliable, and production-ready AI systems that solve complex enterprise challenges.
+                  My work spans retrieval architecture, LLM evaluation, AutoML, MLOps and cloud infrastructure. I focus
+                  on systems teams can operate, observe and scale in production.
                 </p>
               </div>
             </section>
@@ -378,15 +360,16 @@ export default function MinimalPortfolio() {
                         )}
                       </h3>
                       <p className="mt-2 text-sm leading-normal">{p.description}</p>
-                      {p.github && (
+                      {p.href && (
                         <a
-                          href={p.github}
-                          {...ext(p.github)}
+                          href={p.href}
+                          {...ext(p.href)}
                           className="relative z-20 mt-2 inline-flex items-center gap-1 text-sm text-zinc-300 hover:text-[#4ECCA3]"
                         >
-                          <Github className="h-3.5 w-3.5" /> Source
+                          <ArrowUpRight className="h-3.5 w-3.5" /> Live demo
                         </a>
                       )}
+                      {p.caseStudy && <a href={p.caseStudy} className="relative z-20 mt-2 inline-flex items-center gap-1 text-sm text-zinc-300 hover:text-[#4ECCA3]"><ArrowUpRight className="h-3.5 w-3.5" /> Request case study</a>}
                       <Tags items={p.tags} />
                     </div>
                     {p.image && (
@@ -443,14 +426,14 @@ export default function MinimalPortfolio() {
               <div className="rounded-xl border border-zinc-800/70 bg-zinc-900/40 p-5 sm:p-6">
                 <p className="text-xs font-bold uppercase tracking-widest text-[#4ECCA3]">Let&apos;s work together</p>
                 <p className="mt-2 max-w-md text-base leading-relaxed text-zinc-300">
-                  Have an AI platform, engineering team, or difficult infrastructure problem? I&apos;d be happy to compare notes.
+                  Building an AI product or hiring for an AI engineering role?
                 </p>
                 <a
                   href={`mailto:${EMAIL}`}
                   className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#4ECCA3]/40 bg-[#4ECCA3]/10 px-4 py-2 font-medium text-[#4ECCA3] transition hover:bg-[#4ECCA3] hover:text-zinc-950"
                 >
                   <Mail className="h-4 w-4" />
-                  Start a conversation
+                  vvarunsharma64@gmail.com
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import React, { useState } from "react";
-import { Github, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import SaasAI from "../assets/images/saasAI.png";
 import project3D_logo from "../assets/images/3D_logo.png";
 import Blog from "../assets/images/blog.png";
@@ -39,7 +39,7 @@ const ProjectShowcase = () => {
       impact: "Async FastAPI scheduler keeps services warm and flags cold starts, with self-serve 7-day trial API keys (one per email).",
       tags: ["FastAPI", "React", "PostgreSQL", "Docker"],
       category: "Full-Stack",
-      links: { github: "https://github.com/VarunWeb6/uptime_monitor", demo: "https://wakeful.varundev.space/" },
+      links: { demo: "https://wakeful.varundev.space/" },
       image: Wakeful
     },
     {
@@ -49,7 +49,7 @@ const ProjectShowcase = () => {
       impact: "Built a RAG-powered chat experience for fast, accurate answers from multiple uploaded documents.",
       tags: ["Python", "Streamlit", "RAG", "FAISS"],
       category: "AI",
-      links: { github: "https://github.com/VarunWeb6/Multi-PDFs_ChatApp_AI-Agent.git", demo: "https://multi-pdfschatappai-agent-rws6nndsbtt6gyrjc8zjfw.streamlit.app/" },
+      links: { demo: "https://multi-pdfschatappai-agent-rws6nndsbtt6gyrjc8zjfw.streamlit.app/" },
       image: MultiPDFChat
     },
     {
@@ -59,7 +59,7 @@ const ProjectShowcase = () => {
       impact: "Built a complete commerce flow with product browsing, cart handling, and Stripe payments.",
       tags: ["React", "Express", "MongoDB", "Stripe"],
       category: "Full-Stack",
-      links: { github: "https://github.com/VarunWeb6/shoekart-shopping-app/", demo: "https://shoekart-shopping-app.vercel.app/" },
+      links: { demo: "https://shoekart-shopping-app.vercel.app/" },
       image: EcomImg
     },
     {
@@ -69,7 +69,7 @@ const ProjectShowcase = () => {
       impact: "Created an immersive animated site that showcases 3D interaction and frontend polish.",
       tags: ["Framer Motion", "3D Design"],
       category: "Frontend",
-      links: { github: "https://github.com/VarunWeb6/3d_webdeisgn", demo: "https://3d-webdesign.vercel.app/" },
+      links: { demo: "https://3d-webdesign.vercel.app/" },
       image: project3D_logo
     },
     {
@@ -79,7 +79,7 @@ const ProjectShowcase = () => {
       impact: "Added AI assistance to a full tracking dashboard so users can organize applications faster.",
       tags: ["AI", "React", "MongoDB", "OpenAI"],
       category: "AI",
-      links: { github: "https://github.com/VarunWeb6/Job_tracker.git", demo: "https://job-tracker-khaki.vercel.app/" },
+      links: { demo: "https://job-tracker-khaki.vercel.app/" },
       image: JobTracker
     },
     {
@@ -89,7 +89,7 @@ const ProjectShowcase = () => {
       impact: "Built a RAG workflow with citable responses for faster private knowledge retrieval.",
       tags: ["Next.js", "pgvector", "RAG", "Redis"],
       category: "AI",
-      links: { github: "https://github.com/VarunWeb6/knowledge-hub-frontend.git", demo: "https://knowledge-hub-frontend-rh7e.vercel.app/" },
+      links: { demo: "https://knowledge-hub-frontend-rh7e.vercel.app/" },
       image: KBHUB
     },
     {
@@ -121,7 +121,7 @@ const ProjectShowcase = () => {
       impact: "Built a text-to-image SaaS experience with authentication and credit-based usage.",
       tags: ["Next.js", "Clerk", "Drizzle", "AI"],
       category: "AI",
-      links: { github: "https://github.com/VarunWeb6/saas-ai-platform", demo: "https://saas-ai-client.vercel.app/" },
+      links: { demo: "https://saas-ai-client.vercel.app/" },
       image: SaasAI
     },
     {
@@ -142,7 +142,7 @@ const ProjectShowcase = () => {
        impact: "Built admin-facing job portal screens for company and application management.",
        tags: ["React", "Node.js", "MongoDB", "Express"],
        category: "Full-Stack",
-       links: { github: "https://github.com/VarunWeb6/jobportal_frontend", demo: "https://jobportal-frontend-kappa.vercel.app/admin/companies" },
+       links: { demo: "https://jobportal-frontend-kappa.vercel.app/admin/companies" },
        image: Jobportal
     },
     {
@@ -162,7 +162,7 @@ const ProjectShowcase = () => {
       impact: "Built a responsive portfolio with animated sections, project proof, and clear CTAs.",
       tags: ["React", "3D", "Framer Motion"],
       category: "Frontend",
-      links: { github: "https://github.com/VarunWeb6/portfolio-vs.git", demo: "https://portfolio-vs-seven.vercel.app/" },
+      links: { demo: "https://portfolio-vs-seven.vercel.app/" },
       image: Portfolio
     }
   ];
@@ -287,11 +287,6 @@ const ProjectShowcase = () => {
 
                   {/* Links */}
                   <div className="flex items-center gap-3 opacity-100 translate-y-0 md:opacity-0 md:group-hover:opacity-100 md:transform md:translate-y-4 md:group-hover:translate-y-0 transition-all duration-300">
-                    {project.links.github && (
-                      <a href={project.links.github} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} GitHub repository`} className="p-2.5 rounded-xl bg-[var(--accent)] text-white hover:scale-110 transition-all duration-300 shadow-[0_0_15px_var(--accent-muted)]">
-                        <Github size={16} />
-                      </a>
-                    )}
                     {project.links.demo && (
                       <a href={project.links.demo} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live demo`} className="p-2.5 rounded-xl bg-white text-[var(--bg-primary)] hover:scale-110 transition-all duration-300">
                         <ExternalLink size={16} />
