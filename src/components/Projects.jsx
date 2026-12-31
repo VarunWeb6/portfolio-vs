@@ -9,7 +9,6 @@ import Multinenat from "../assets/images/multinenat.png";
 import Portfolio from "../assets/images/portfolio.png";
 import Gaming from "../assets/images/gaming.png";
 import Dashboard from "../assets/images/dashboard.png";
-import ServerGenerator from "../assets/images/servergenerator.png";
 import JobTracker from "../assets/images/job-tracker.png";
 import KBHUB from "../assets/images/kb-hub.png";
 import EcomImg from "../assets/images/ecom.png";
@@ -72,16 +71,6 @@ const ProjectShowcase = () => {
       category: "Frontend",
       links: { github: "https://github.com/VarunWeb6/3d_webdeisgn", demo: "https://3d-webdesign.vercel.app/" },
       image: project3D_logo
-    },
-    {
-      title: "Enhanced Server Generator",
-      description: "A powerful CLI tool for quickly scaffolding a customized Node.js backend.",
-      problem: "Starting backend projects repeatedly costs time and creates inconsistent setup quality.",
-      impact: "Automated Node.js server scaffolding so new API projects start with a cleaner baseline.",
-      tags: ["Node.js", "CLI", "Server Scaffolding"],
-      category: "Full-Stack",
-      links: { github: "https://github.com/VarunWeb6/server_generator.git", demo: "https://server-generator.vercel.app/" },
-      image: ServerGenerator
     },
     {
       title: "Job Tracker with AI",
@@ -157,13 +146,13 @@ const ProjectShowcase = () => {
        image: Jobportal
     },
     {
-      title: "Gaming Website with Search",
-      description: "An immersive gaming platform featuring search functionality and detailed game catalogs.",
-      problem: "Game discovery depends on fast search, useful metadata, and visual browsing.",
-      impact: "Created a searchable game catalog with responsive cards and API-backed content.",
-      tags: ["React", "API", "Search"],
+      title: "Rally Race",
+      description: "A browser-based rally racing game.",
+      problem: "Players need an accessible way to jump into a quick racing game in the browser.",
+      impact: "Built and published a playable rally racing experience on GitHub Pages.",
+      tags: ["Game", "Web"],
       category: "Frontend",
-      links: { github: "https://github.com/VarunWeb6/gaming_website", demo: "https://gaming-site-coral.vercel.app/" },
+      links: { demo: "https://varunweb6.github.io/rally-race/" },
       image: Gaming
     },
     {

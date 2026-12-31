@@ -40,12 +40,12 @@ const featuredProjects = [
     demo: "https://shoekart-shopping-app.vercel.app/",
   },
   {
-    title: "Gaming Website with Search",
+    title: "Rally Race",
     description:
-      "An immersive gaming platform featuring search functionality and detailed game catalogs.",
+      "A browser-based rally racing game.",
     image: Gaming,
     tags: ["React", "API", "Search"],
-    demo: "https://gaming-site-coral.vercel.app/",
+    demo: "https://varunweb6.github.io/rally-race/",
   },
   {
     title: "Modern Blog App",

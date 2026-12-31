@@ -101,11 +101,11 @@ const FEATURED = [
 ];
 
 const OPEN_SOURCE = [
+  { title: "Rally Race", tags: "Gaming · Web", href: "https://varunweb6.github.io/rally-race/" },
   { title: "AI Knowledge Hub", tags: "Next.js · pgvector · RAG", href: "https://knowledge-hub-frontend-rh7e.vercel.app/" },
   { title: "Multi PDF Chat", tags: "Python · RAG · FAISS", href: "https://multi-pdfschatappai-agent-rws6nndsbtt6gyrjc8zjfw.streamlit.app/" },
   { title: "Job Tracker with AI", tags: "React · OpenAI", href: "https://job-tracker-khaki.vercel.app/" },
   { title: "AI Executive Dashboard", tags: "AI · Real-time", href: "https://dashboard-frontend-beta-three.vercel.app" },
-  { title: "Server Generator CLI", tags: "Node.js · CLI", href: "https://github.com/VarunWeb6/server_generator.git" },
   { title: "Shoekart", tags: "React · Express · Stripe", href: "https://shoekart-shopping-app.vercel.app/" },
 ];
 
